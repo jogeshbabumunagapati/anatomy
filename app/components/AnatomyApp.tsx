@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { OrganViewer } from "./OrganViewer";
 import type { OrganId } from "../lib/anatomy-data";
+import { assetPath, localePath } from "../lib/paths";
 import type { LocaleConfig } from "../i18n/config";
 import { locales } from "../i18n/config";
 import { buildOrgans, indexOrgans, type Organ } from "../i18n/merge";
@@ -61,7 +62,7 @@ function OrganArt({
   return (
     <img
       key={`${organ.id}-${asset}`}
-      src={`/anatomy/${organ.id}/${asset}.webp`}
+      src={assetPath(`/anatomy/${organ.id}/${asset}.webp`)}
       alt={alt}
       width={size}
       height={size}
@@ -103,7 +104,7 @@ function LanguageSwitcher({ locale, t }: { locale: LocaleConfig; t: UiDictionary
         aria-label={t.language.choose}
         value={locale.code}
         onChange={(event) => {
-          window.location.pathname = `/${event.target.value}`;
+          window.location.pathname = localePath(event.target.value);
         }}
       >
         {locales.map((entry) => (
@@ -152,7 +153,7 @@ export function AnatomyApp({ locale, dictionary }: { locale: LocaleConfig; dicti
     if (organById[id].illustrated) {
       ["organ", "microscopic", "compare", "location"].forEach((asset) => {
         const image = new Image();
-        image.src = `/anatomy/${id}/${asset}.webp`;
+        image.src = assetPath(`/anatomy/${id}/${asset}.webp`);
       });
     }
     setOrganId(id);

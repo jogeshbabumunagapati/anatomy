@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getLocale, isLocale, localeCodes, locales } from "../i18n/config";
 import { fontClassName } from "../i18n/fonts";
 import { getDictionary } from "../i18n/dictionaries";
+import { assetPath } from "../lib/paths";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -28,7 +29,7 @@ export async function generateMetadata({
   if (!isLocale(locale)) return {};
   const config = getLocale(locale);
   const { ui } = await getDictionary(locale);
-  const image = { url: "/og.jpg", width: 1200, height: 675, alt: ui.meta.imageAlt };
+  const image = { url: assetPath("/og.jpg"), width: 1200, height: 675, alt: ui.meta.imageAlt };
 
   return {
     metadataBase: new URL(siteUrl),
@@ -45,12 +46,12 @@ export async function generateMetadata({
     },
     icons: {
       icon: [
-        { url: "/favicon.svg", type: "image/svg+xml" },
-        { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
-        { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+        { url: assetPath("/favicon.svg"), type: "image/svg+xml" },
+        { url: assetPath("/icon-192.png"), sizes: "192x192", type: "image/png" },
+        { url: assetPath("/icon-512.png"), sizes: "512x512", type: "image/png" },
       ],
-      shortcut: "/favicon.svg",
-      apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
+      shortcut: assetPath("/favicon.svg"),
+      apple: { url: assetPath("/apple-touch-icon.png"), sizes: "180x180" },
     },
     openGraph: {
       type: "website",
